@@ -22,7 +22,9 @@ Choices: overlay + masking + phase in v1; up to 8 tracks at once.
 
 ## To check in a host
 
-- [ ] Cubase: names arrive; two instances on duplicated tracks with one polarity-inverted
+- [x] Cubase: names arrive, distinct colours, overlay and phase lane work on a real
+      project (his report, 2026-11-05).
+- [ ] Cubase: two instances on duplicated tracks with one polarity-inverted
       show a solid red lane; a stopped transport falls back to spectra only.
 - [ ] Cubase: does an instance after a latent plugin see audio late against the timeline
       (expected), and does a latent plugin on *another* track affect it (expected not)?
