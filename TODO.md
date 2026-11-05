@@ -16,7 +16,7 @@ and knows Cubase's 2-channel Spectral Comparison EQ; this is for quick mixbus ch
   repaints on toggle.
 - He tried it in Cubase on a real project (17+ instances) and reported "It all seems
   to work perfectly." Installed locally (VST3 + CLAP). Local git only: no GitHub
-  github.com/willardjansen/simple-analyzer (2026-11-05). No release yet.
+  github.com/willardjansen/simple-analyzer (2026-11-05). v0.1.0 released for Windows the same day.
 
 ## Open
 
@@ -26,6 +26,6 @@ and knows Cubase's 2-channel Spectral Comparison EQ; this is for quick mixbus ch
 2. Offered, not decided: an overlap mode that shades only the A/B pair. With 6+
    tracks shown, the shading covers nearly the whole spectrum.
 3. Live 12 and Bitwig ("Within Bitwig" hosting) untested.
-4. Ask before tagging v0.1.0 or making the repo public.
+4. Ask before the next release or making the repo public.
 5. Feature ideas in SPEC.md "Later" (time-offset estimate for the pair is the most
    useful one).
