@@ -44,7 +44,7 @@ class Tap final
 public:
     static constexpr int capacityOrder = 16;
     static constexpr int capacity = 1 << capacityOrder;   // ~1.4 s at 48 kHz
-    static constexpr int numColours = 8;
+    static constexpr int numColours = 10;
 
     Tap();
 
@@ -142,6 +142,14 @@ public:
 
     std::vector<std::shared_ptr<Tap>> getAll() const;
     std::shared_ptr<Tap> find (const juce::Uuid&) const;
+
+    /** Gives every tap in `shown` its own colour. Where one repeats a colour shown earlier
+        in the list, it moves to a free one, preferring a colour no live tap uses. The
+        change sticks (it is saved with that instance), so it happens once, not per frame. */
+    void makeDistinct (const std::vector<std::shared_ptr<Tap>>& shown) const;
+
+    /** The next colour after `tap`'s own that none of `shown` (other than itself) uses. */
+    int nextFreeColour (const Tap& tap, const std::vector<std::shared_ptr<Tap>>& shown) const;
 
     /** Bumped on every add/remove, so a view knows when to rebuild its list. */
     uint32_t getGeneration() const noexcept   { return generation.load(); }

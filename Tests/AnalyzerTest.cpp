@@ -26,6 +26,7 @@
 
 #include <cmath>
 #include <iostream>
+#include <set>
 #include <vector>
 
 //==============================================================================
@@ -254,6 +255,43 @@ void testRegistry()
     auto d = std::make_unique<SimpleAnalyzerAudioProcessor>();
     if (before == 0)
         check (d->getTap().getColourIndex() == freed, "the next instance takes the freed colour");
+}
+
+void testDistinctColours()
+{
+    section ("Colours of shown tracks");
+
+    // More instances than colours, as in a real project.
+    std::vector<std::unique_ptr<SimpleAnalyzerAudioProcessor>> procs;
+    for (int i = 0; i < 14; ++i)
+        procs.push_back (std::make_unique<SimpleAnalyzerAudioProcessor>());
+
+    auto& registry = procs[0]->getRegistry();
+
+    // Show eight, all forced onto the same colour.
+    std::vector<std::shared_ptr<Tap>> shown;
+    for (int i = 0; i < 8; ++i)
+    {
+        procs[(size_t) i]->getTap().setColourIndex (2);
+        shown.push_back (registry.find (procs[(size_t) i]->getTap().getId()));
+    }
+
+    registry.makeDistinct (shown);
+
+    std::set<int> colours;
+    for (auto& t : shown)
+        colours.insert (t->getColourIndex());
+    check (colours.size() == 8, "eight shown tracks get eight different colours");
+    check (shown[0]->getColourIndex() == 2, "the first keeps its colour");
+
+    registry.makeDistinct (shown);
+    std::set<int> again;
+    for (auto& t : shown)
+        again.insert (t->getColourIndex());
+    check (again == colours, "once distinct, nothing changes");
+
+    const int next = registry.nextFreeColour (*shown[0], shown);
+    check (colours.count (next) == 0, "clicking a swatch skips colours other shown tracks use");
 }
 
 void testState()
@@ -585,6 +623,7 @@ int main (int argc, char** argv)
     testPassthrough();
     testTimelineFromPlayHead();
     testRegistry();
+    testDistinctColours();
     testState();
     testNames();
     testSineLevel();

@@ -96,7 +96,7 @@ SimpleAnalyzerAudioProcessorEditor::SimpleAnalyzerAudioProcessorEditor (SimpleAn
     list.onToggle = [this] (const juce::Uuid& id) { toggle (id); };
     list.onColourClicked = [this] (Tap& tap)
     {
-        tap.setColourIndex (tap.getColourIndex() + 1);
+        tap.setColourIndex (registry.nextFreeColour (tap, liveSelection()));
         list.repaint();
     };
     listViewport.setViewedComponent (&list, false);
@@ -174,6 +174,7 @@ void SimpleAnalyzerAudioProcessorEditor::toggle (const juce::Uuid& id)
 
     list.setSelected (selected);
     refreshPairBoxes();
+    repaint (listPanel.withHeight (32));   // the "n / 8 shown" count
 }
 
 void SimpleAnalyzerAudioProcessorEditor::refreshList()
@@ -236,6 +237,8 @@ void SimpleAnalyzerAudioProcessorEditor::tick (double dtSeconds)
     // Names change when the host tells an instance its track name; check twice a second.
     if (registry.getGeneration() != seenGeneration || ++ticks % 15 == 0)
         refreshList();
+
+    registry.makeDistinct (liveSelection());
 
     const auto live = liveSelection();
     analysis.process (live, pairA.getSelectedItemIndex(), pairB.getSelectedItemIndex(),

@@ -159,6 +159,8 @@ juce::Colour Tap::colourFor (int index)
         0xff4db6ac,   // teal
         0xffff9e40,   // orange
         0xfff0f0f0,   // white
+        0xffff4fd8,   // magenta
+        0xff5c7cff,   // royal blue
     };
 
     return juce::Colour (palette[((index % numColours) + numColours) % numColours]);
@@ -226,4 +228,53 @@ std::shared_ptr<Tap> TapRegistry::find (const juce::Uuid& wanted) const
             return t;
 
     return nullptr;
+}
+
+void TapRegistry::makeDistinct (const std::vector<std::shared_ptr<Tap>>& shown) const
+{
+    bool taken[Tap::numColours] = {};
+
+    for (auto& t : shown)
+    {
+        if (taken[t->getColourIndex()])
+        {
+            bool usedAnywhere[Tap::numColours] = {};
+            {
+                std::lock_guard<std::mutex> g (lock);
+                for (auto& other : taps)
+                    if (other != t)
+                        usedAnywhere[other->getColourIndex()] = true;
+            }
+
+            int pick = -1;
+            for (int i = 0; i < Tap::numColours && pick < 0; ++i)
+                if (! taken[i] && ! usedAnywhere[i])
+                    pick = i;
+            for (int i = 0; i < Tap::numColours && pick < 0; ++i)
+                if (! taken[i])
+                    pick = i;
+
+            if (pick >= 0)
+                t->setColourIndex (pick);
+        }
+
+        taken[t->getColourIndex()] = true;
+    }
+}
+
+int TapRegistry::nextFreeColour (const Tap& tap, const std::vector<std::shared_ptr<Tap>>& shown) const
+{
+    bool taken[Tap::numColours] = {};
+    for (auto& t : shown)
+        if (t.get() != &tap)
+            taken[t->getColourIndex()] = true;
+
+    for (int step = 1; step <= Tap::numColours; ++step)
+    {
+        const int i = (tap.getColourIndex() + step) % Tap::numColours;
+        if (! taken[i])
+            return i;
+    }
+
+    return tap.getColourIndex();
 }
