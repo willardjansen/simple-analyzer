@@ -1,3 +1,11 @@
+## Simple Analyzer 0.1.1
+
+The first macOS build. The plugin itself is unchanged from 0.1.0, so on Windows there is no
+need to update.
+
+- **macOS download**, VST3 and CLAP, universal (Apple Silicon and Intel), for macOS 11 or later.
+  It is not notarised, so you need to clear the quarantine flag once: see `INSTALL.md`.
+
 ## Simple Analyzer 0.1.0
 
 The first release: a free VST3/CLAP analyzer that overlays the spectra of several tracks
