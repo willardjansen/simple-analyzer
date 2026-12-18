@@ -25,8 +25,8 @@ Then rescan plugins in your DAW.
 
 ### macOS
 
-The build is universal (Apple Silicon and Intel) and needs macOS 11 or later. It has not
-been tested in a DAW on macOS yet. Unzip and put `Simple Analyzer.vst3` in:
+The build is universal (Apple Silicon and Intel) and needs macOS 11 or later. It has
+been tested in Cubase on macOS. Unzip and put `Simple Analyzer.vst3` in:
 
 ```
 /Library/Audio/Plug-Ins/VST3/
@@ -64,9 +64,9 @@ Then rescan plugins in your DAW.
 Use the same format on every track: VST3 instances only see VST3 instances, and CLAP
 only CLAP.
 
-- **Cubase**: track names fill in automatically. Tested: not yet.
-- **Ableton Live** (untested): type a name in **This track** in each instance.
-- **Bitwig** (untested): set the plugin hosting mode to **Within Bitwig**, or the
+- **Cubase**: track names fill in automatically.
+- **Ableton Live**: type a name in **This track** in each instance.
+- **Bitwig**: set the plugin hosting mode to **Within Bitwig**, or the
   instances run in separate processes and cannot see each other.
 
 ## Fixing a phase problem it finds

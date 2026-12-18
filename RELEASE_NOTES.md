@@ -23,7 +23,7 @@ MMultiAnalyzer.
   when flipping one's polarity would help.
 - **Changes nothing.** Audio passes through untouched, with no latency.
 
-**Windows and macOS** (universal). The macOS build has not been
-tested in a DAW yet. **Tested in Cubase on Windows.** Ableton Live and Bitwig should work but
-are untested. In Bitwig, use the CLAP with plugin hosting set to *Within Bitwig*. Use the
+**Windows and macOS** (universal).
+**Tested in Cubase on macOS, and in Cubase, Bitwig and Ableton Live on Windows.**
+In Bitwig, use the CLAP with plugin hosting set to *Within Bitwig*. Use the
 same format (VST3 or CLAP) on every track. See `INSTALL.md` in the download.

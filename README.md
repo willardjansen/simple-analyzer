@@ -53,10 +53,9 @@ maths, so comparisons between tracks are fair at every frequency.
 - **Cubase**: plugins load in-process, and track names and colours are passed.
   - *Suspend VST3 plug-in processing when no audio signals are received* (Studio Setup >
     VST Audio System): a suspended track drops out of the view until it gets audio again.
-- **Ableton Live 12**: in-process, so instances see each other. Untested so far.
+- **Ableton Live 12**: in-process, so instances see each other.
 - **Bitwig**: uses the CLAP. Instances only see each other when they share a process:
   set the plugin hosting mode to *Within Bitwig*, or put all of them in one sandbox.
-  Untested so far.
 - **Use one format everywhere.** VST3 and CLAP are separate binaries, so a VST3 instance
   cannot see a CLAP one.
 - **Latency before the analyzer.** An instance placed after a latent plugin on the same
